@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorry Usha Scroll</title>
+
+  <style>
+    /* Basic page setup */
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #fffdf0; /* soft light background */
+      overflow-y: scroll;
+      scroll-behavior: smooth;
+    }
+
+    /* Container that holds all cards */
+    #container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Each message card */
+    .box {
+      width: 90%;
+      max-width: 500px;
+      padding: 20px;
+      margin: 10px 0;
+      border-radius: 12px;
+      color: #333;
+      font-size: 1.5rem;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Responsive for mobile */
+    @media (max-width: 600px) {
+      .box {
+        font-size: 1.2rem;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="container"></div>
+
+  <script>
+    // Number of times to repeat
+    const TOTAL = 10000;
+    const container = document.getElementById("container");
+
+    // Function to generate a unique yellowish color
+    function randomYellowShade(index) {
+      const baseHue = 45; // hue for yellow
+      const lightness = 60 + (index % 40); // vary lightness 60–99%
+      const saturation = 80 + Math.random() * 20; // 80–100%
+      return `hsl(${baseHue}, ${saturation}%, ${lightness}%)`;
+    }
+
+    function init() {
+      let i = 1;
+      const chunk = 200; // create 200 at a time
+
+      function addChunk() {
+        const fragment = document.createDocumentFragment();
+        for (let j = 0; j < chunk && i <= TOTAL; j++, i++) {
+          const div = document.createElement("div");
+          div.className = "box";
+
+          // Assign unique yellow tone
+          div.style.background = randomYellowShade(i);
+
+          // Message text
+          div.textContent = `${i}. Sorry Usha 💛`;
+          fragment.appendChild(div);
+        }
+        container.appendChild(fragment);
+
+        if (i <= TOTAL) requestAnimationFrame(addChunk);
+      }
+
+      addChunk();
+    }
+
+    init();
+  </script>
+</body>
+</html>
