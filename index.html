@@ -3,16 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sorry Usha Scroll</title>
+  <title>Sorry Usha 💛</title>
 
   <style>
-    /* Basic page setup */
-    body {
+    /* Reset and base */
+    * {
       margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
       font-family: "Poppins", sans-serif;
-      background: #fffdf0; /* soft light background */
+      background: linear-gradient(180deg, #fffbe7 0%, #fff2cc 100%);
       overflow-y: scroll;
       scroll-behavior: smooth;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      background: linear-gradient(90deg, #ffdd55, #ffec99);
+      text-align: center;
+      padding: 15px 10px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #333;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+    }
+
+    header span {
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #fff, 0 0 20px #ffd54f, 0 0 30px #fbc02d;
+      }
+      to {
+        text-shadow: 0 0 20px #fff, 0 0 30px #ffd600, 0 0 40px #ffb300;
+      }
     }
 
     /* Container that holds all cards */
@@ -20,69 +53,108 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px;
+      padding: 20px 10px 80px;
     }
 
-    /* Each message card */
+    /* Each card */
     .box {
-      width: 90%;
-      max-width: 500px;
-      padding: 20px;
-      margin: 10px 0;
+      width: 95%;
+      max-width: 480px;
+      padding: 18px;
+      margin: 8px 0;
       border-radius: 12px;
       color: #333;
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       font-weight: 600;
       text-align: center;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .box:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transform: scale(1.03);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
     }
 
-    /* Responsive for mobile */
+    /* Footer */
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(90deg, #ffecb3, #fff8e1);
+      padding: 15px 10px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.1);
+      color: #333;
+      z-index: 10;
+    }
+
+    footer span {
+      animation: pulse 1.5s infinite;
+      color: #f57f17;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.1); }
+    }
+
+    /* Mobile responsive tweaks */
     @media (max-width: 600px) {
+      header {
+        font-size: 1.5rem;
+        padding: 12px;
+      }
+
       .box {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
         padding: 15px;
+      }
+
+      footer {
+        font-size: 1rem;
+        padding: 10px;
       }
     }
   </style>
 </head>
 
 <body>
+  <header>
+    <span>💛 I'm Sorry, Usha 💛</span>
+  </header>
+
   <div id="container"></div>
 
+  <footer>
+    <span> -- Durga -- </span>
+  </footer>
+
   <script>
-    // Number of times to repeat
+    // Number of cards
     const TOTAL = 10000;
     const container = document.getElementById("container");
 
-    // Function to generate a unique yellowish color
+    // Function to generate unique yellow shades
     function randomYellowShade(index) {
-      const baseHue = 45; // hue for yellow
-      const lightness = 60 + (index % 40); // vary lightness 60–99%
+      const baseHue = 45; // yellow hue
+      const lightness = 50 + Math.random() * 40; // 50–90%
       const saturation = 80 + Math.random() * 20; // 80–100%
       return `hsl(${baseHue}, ${saturation}%, ${lightness}%)`;
     }
 
     function init() {
       let i = 1;
-      const chunk = 200; // create 200 at a time
+      const chunk = 200;
 
       function addChunk() {
         const fragment = document.createDocumentFragment();
         for (let j = 0; j < chunk && i <= TOTAL; j++, i++) {
           const div = document.createElement("div");
           div.className = "box";
-
-          // Assign unique yellow tone
           div.style.background = randomYellowShade(i);
-
-          // Message text
           div.textContent = `${i}. Sorry Usha 💛`;
           fragment.appendChild(div);
         }
